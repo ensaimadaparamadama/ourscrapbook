@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Our Scrapbook</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Dancing Script', cursive;
+      background: #fefaf6;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: #ffe4e1;
+      padding: 10px 0;
+      text-align: center;
+      z-index: 1000;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    nav button {
+      background: #d95d5d;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 0 5px;
+      border-radius: 20px;
+      font-size: 20px;
+      font-family: 'Dancing Script', cursive;
+      cursor: pointer;
+      opacity: 0.5;
+    }
+    nav button.enabled { opacity: 1; }
+    nav button:hover { background: #b94a4a; }
+
+    section { display: none; padding-top: 70px; }
+    section.active { display: block; }
+
+    .cover-page {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: calc(100vh - 70px);
+      text-align: center;
+      background: #fff0f5;
+      padding: 20px;
+      overflow: hidden;
+    }
+    .cover-page h1 {
+      font-size: 56px;
+      color: #d95d5d;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 2;
+    }
+    .cover-page p {
+      font-size: 26px;
+      max-width: 600px;
+      color: #333;
+      line-height: 1.6;
+      position: relative;
+      z-index: 2;
+    }
+    .cover-bg {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: url("Kerropi.gif") center center / cover no-repeat;
+      opacity: 0.3;
+      z-index: 1;
+    }
+
+    .scrapbook-page {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      height: calc(100vh - 70px);
+      padding: 40px;
+      position: relative;
+      border-bottom: 5px dashed #f2d9d9;
+    }
+    .photo, .video {
+      background: white;
+      padding: 10px;
+      border: 2px solid #ccc;
+      box-shadow: 2px 4px 10px rgba(0,0,0,0.2);
+      max-width: 400px;
+      transform: rotate(-1deg);
+    }
+    .photo img, .video video { width: 100%; display: block; border: none; }
+
+    .message {
+      max-width: 400px;
+      padding: 20px;
+      background: #fff8f2;
+      border: 2px dashed #e6c9c9;
+      box-shadow: 0px 3px 6px rgba(0,0,0,0.15);
+    }
+    .message h2 { margin-top: 0; font-size: 26px; color: #d95d5d; }
+    .message p { font-size: 22px; line-height: 1.6; color: #333; }
+
+    .sticker { position: absolute; width: 80px; }
+    .heart1 { top: 30px; left: 50px; }
+    .heart2 { bottom: 60px; right: 100px; }
+    .flowers { bottom: 20px; left: 20px; width: 120px; }
+
+    .envelope-page {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: calc(100vh - 70px);
+      flex-direction: column;
+      background: #fff8f2;
+    }
+    .envelope {
+      width: 300px;
+      height: 200px;
+      background: #f9e65c;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .envelope::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-left: 150px solid transparent;
+      border-right: 150px solid transparent;
+      border-bottom: 100px solid #f7d83d;
+    }
+    .letter {
+      display: none;
+      max-width: 500px;
+      padding: 20px;
+      margin-top: 20px;
+      background: white;
+      border: 2px dashed #e6c9c9;
+      font-size: 22px;
+      line-height: 1.6;
+      box-shadow: 0px 3px 6px rgba(0,0,0,0.15);
+    }
+
+    .flip-controls { text-align: center; margin-top: 20px; }
+    .flip-controls button {
+      background: #d95d5d; color: white; border: none;
+      padding: 10px 20px; border-radius: 10px; font-size: 20px;
+      margin: 5px; cursor: pointer; font-family: 'Dancing Script', cursive;
+    }
+    .flip-controls button:hover { background: #b94a4a; }
+
+    #entry-popup, #quiz-popup, #final-popup {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.75);
+      display: flex; justify-content: center; align-items: center;
+      z-index: 2000;
+      font-family: 'Dancing Script', cursive;
+    }
+    .popup-box {
+      background: #fff0f5;
+      padding: 32px;
+      border-radius: 16px;
+      text-align: center;
+      max-width: 480px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      border: 2px solid #f2b6c6;
+    }
+    .popup-box h2 {
+      margin-top: 0;
+      font-size: 38px;
+      color: #d95d5d;
+    }
+    .popup-box p {
+      font-size: 24px;
+      color: #333;
+      line-height: 1.4;
+    }
+    .popup-box h3 { font-size: 28px; color: #d95d5d; }
+    .option-btn {
+      display: inline-block;
+      margin: 10px;
+      padding: 10px 20px;
+      border-radius: 12px;
+      background: #d95d5d;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 24px;
+      font-family: 'Dancing Script', cursive;
+      transition: 0.3s;
+    }
+    .option-btn.secondary { background: #777; }
+    .option-btn:hover { transform: scale(1.05); background: #b94a4a; }
+  </style>
+</head>
+<body>
+
+  <div id="entry-popup">
+    <div class="popup-box">
+      <h2>Are you Axle Andra Marie Sumalpong? 💕</h2>
+      <button class="option-btn" onclick="beginVerification()">Yes 💖</button>
+      <button class="option-btn secondary" onclick="denyAccess()">No 😔</button>
+    </div>
+  </div>
+
+  <div id="quiz-popup" style="display:none;">
+    <div class="popup-box">
+      <h2>Let's make sure it's really you 💕</h2>
+      <div id="quiz-question" style="margin-top:12px;"></div>
+      <div id="quiz-options" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <div id="final-popup" style="display:none;">
+    <div class="popup-box">
+      <h2>It's a TRICK QUESTION!!! 😆💖</h2>
+      <p>I LOVE ALL OF THEM!<br>Now go enjoy the scrapbook, my love 💕</p>
+      <button class="option-btn" onclick="finishVerification()">Okay 💕</button>
+    </div>
+  </div>
+
+  <nav>
+    <button id="nav-home" class="enabled" onclick="attemptShow('home')">Home</button>
+    <button id="nav-photos" onclick="attemptShow('photos')">Photos</button>
+    <button id="nav-videos" onclick="attemptShow('videos')">Videos</button>
+    <button id="nav-letter" onclick="attemptShow('letter')">Letter</button>
+  </nav>
+
+  <section id="home" class="active">
+    <div class="cover-page">
+      <div class="cover-bg"></div>
+      <h1>Happy Anniversary My Love ❤️</h1>
+      <p>This scrapbook is for you, filled with our memories together. Every photo, every video, every word here is a piece of my heart. 💕</p>
+    </div>
+  </section>
+
+  <section id="photos">
+    <div id="photo-pages">
+      <div class="scrapbook-page">
+        <div class="photo"><img src="Screenshot_20251018-021122_1.png" alt="Memory"></div>
+        <div class="message"><h2>The Drawing</h2><p>I remember this time, this was the first time you gift something for my birthday, man it was so special, it was your Sketchbook, full of BEAUTIFUL DRAWINGS, and I were still courting you at this time. Your friends were watching us talk and they drew us.</p></div>
+      </div>
+      <div class="scrapbook-page">
+        <div class="photo"><img src="IMG_20251018_080522_159.jpg" alt="Memory"></div>
+        <div class="message"><h2>First Picture</h2><p>This was the time you finally say yes and officially became a couple. We took a photo and ask me there while taking it. I was still shy at that time, remembering it makes my heart flutter.</p></div>
+      </div>
+      <div class="scrapbook-page">
+        <div class="photo"><img src="Screenshot_20251018-022239_1.png" alt="Memory"></div>
+        <div class="message"><h2>Cafe Date</h2><p>This was our official date as a couple. It was full of fun. We were whispering, talking, and eating. It was one of the best days I have ever had because, you're there.</p></div>
+      </div>
+      <div class="scrapbook-page">
+        <div class="photo"><img src="IMG_20251018_080747_083.jpg" alt="Memory"></div>
+        <div class="message"><h2>Letters and Gifts</h2><p>This was all pile of your letters and gifts. This was all of the heartfelt messages you sent me and trust me, my love. I'll always appreciate and treasure everything that you have given me, I LOVE YOU!!</p></div>
+      </div>
+      <div class="scrapbook-page">
+        <div class="photo"><img src="Messenger_creation_174972A2-DB9B-41A9-8830-2133C10534DD.jpeg" alt="Memory"></div>
+        <div class="message"><h2>Your Birthday!</h2><p>This was my first time celebrating your birthday with you. It was one of the most comforting days, just eating, talking, laying down on the grass, holding each other, and whispering sweet things.</p></div>
+      </div>
+      <div class="scrapbook-page">
+        <div class="photo"><img src="Screenshot_20251019-003839_1.png" alt="Memory"></div>
+        <div class="message"><h2>First...</h2><p>This was the time we hangout sa Fuente together. It was a very special day.</p></div>
+      </div>
+      <div class="scrapbook-page">
+        <div class="photo"><img src="Screenshot_20251019-003908_1.png" alt="Memory"></div>
+        <div class="message"><h2>Arcade Prize</h2><p>This was when we were at the arcade. We had a lot of fun playing crane and other games. This was the first instance that you called me hot just by playing basketball</p></div>
+      </div>
+      <div class="scrapbook-page">
+        <div class="photo"><img src="Screenshot_20251019-004004_1.png" alt="Memory"></div>
+        <div class="message"><h2>Province With You</h2><p>You brought me with you this was one of the sweetest that you've done.</p></div>
+      </div>
+      <div class="scrapbook-page">
+        <div class="photo"><img src="Screenshot_20251019-004029_1.png" alt="Memory"></div>
+        <div class="message"><h2>Bracelet</h2><p>This was the day I added some bracelets with mine. Specifically my name on the bracelet. I hope you liked it babyy, I love you.</p></div>
+      </div>
+      <div class="scrapbook-page">
+        <div class="photo"><img src="Screenshot_20251019-004053_1.png" alt="Memory"></div>
+        <div class="message"><h2>Raining Playtime</h2><p>This was the day that I fetch you out sa USJR cause it was raining then we arrive sa citymall and we started playing games there. I HAD A LOT OF FUN.</p></div>
+      </div>
+    </div>
+    <div class="flip-controls">
+      <button onclick="prevPhoto()">⬅ Prev</button>
+      <button onclick="nextPhoto()">Next ➡</button>
+    </div>
+  </section>
+
+  <!-- VIDEO FLIPBOOK -->
+  <section id="videos">
+    <div id="video-pages">
+      <div class="scrapbook-page">
+        <div class="video"><video controls><source src="MVI_2006.MOV.mp4" type="video/mp4"></video></div>
+        <div class="message"><h2>Date With My Baby!</h2><p>THIS WHOLE VIDEO SECTION OF THIS PAGE IS FOR YOU MY BEAUTIFUL ANGEL, WATCH ALL OF IT OKIII???? I LOVE YOUU</p></div>
+      </div>
+      <div class="scrapbook-page">
+        <div class="video"><video controls><source src="MVI_1992.MOV.mp4" type="video/mp4"></video></div>
+        <div class="message"><h2>Date With My Baby! 2</h2><p>Walking Together.</p></div>
+      </div>
+      <div class="scrapbook-page">
+        <div class="video"><video controls><source src="MVI_2008.MOV.mp4" type="video/mp4"></video></div>
+        <div class="message"><h2>Date With My Baby! 3</h2><p>TRY GET IT BABYYY!!!</p></div>
+      </div>
+      <div class="scrapbook-page">
+        <div class="video"><video controls><source src="MVI_2009.MOV.mp4" type="video/mp4"></video></div>
+        <div class="message"><h2>Date With My Baby! 4</h2><p>MY TURN!!! HEHEHE~</p></div>
+      </div>
+      <div class="scrapbook-page">
+        <div class="video"><video controls><source src="MVI_1985.MOV.mp4" type="video/mp4"></video></div>
+        <div class="message"><h2>Date With My Baby! 5</h2><p>THRIFTING WITH YOU BABYYY, I LOVE YO!!</p></div>
+      </div>
+    </div>
+    <div class="flip-controls">
+      <button onclick="prevVideo()">⬅ Prev</button>
+      <button onclick="nextVideo()">Next ➡</button>
+    </div>
+  </section>
+
+  <section id="letter">
+    <div class="envelope-page">
+      <div class="envelope" onclick="openLetter()"></div>
+      <div class="letter" id="letter-content">
+        <h2>My Anniversary Letter ❤️</h2>
+        <p>Dear my love, <br>First and foremost, happy anniversary! Time really has flown since the last time we first met. I guess the saying is really true, time really does fly when you're having fun, huh? To think that we've come this far baffles me, you're like way out of my league and we spending time and days together.</p>
+        <p>Who would've thought that both of us we'll meet each other, cross paths and start to ravel the realm of love. It's out of from ordinary, that's how I feel when i always think of that. Two stranger who do not know each other can grow a strong bond and connection towards each other. Forming new memories, new experiences, and new feelings.</p>
+        <p>We had so countless moments of laughter and happiness to the moments that weren't so happy. I just want you to know I wouldn't have it another way.</p>
+        <p>Our love may not be that perfect but we've put a lot of effort to break through this challenges that wanted us separated, compromising for each other for the greater good and growing through the mistakes. I always appreciated that, that always makes me happy.</p>
+        <p>Anniversaries may seem like not important to others, but to me it means so much more. I think anniversaries as being another happy year of loving and caring towards the person you hold dear, spending time with the love of your life, reminding me that we're one step closer to spend the rest of my life with each other.</p>
+        <p>Loving you this much is what pushes me to be a better guy, to be better a partner, to be a better future wife, and to be the best person for you. I will try everything in my power for you to be happy to put a smile on your face and live the life that you deserve. I know you love me too and that makes me happy, immensely happy.</p>
+        <p>I look forward to another infinite years of sharing life's experiences with you growing old together, my love. Let us celebrate this day on our way, being happy together and loving each other. Happy Anniversary, My Love</p>
+        <p>From The Love Of Your Life, <br>Apple.</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let verified = false;
+    const navButtons = {
+      home: document.getElementById('nav-home'),
+      photos: document.getElementById('nav-photos'),
+      videos: document.getElementById('nav-videos'),
+      letter: document.getElementById('nav-letter')
+    };
+    function setNavEnabled(enabled) {
+      Object.values(navButtons).forEach(btn => {
+        if (enabled) btn.classList.add('enabled'); else btn.classList.remove('enabled');
+      });
+    }
+    setNavEnabled(false);
+
+    function attemptShow(id) {
+      if (id === 'home') { showSection('home'); return; }
+      if (!verified) { alert("Please verify first 💕"); return; }
+      showSection(id);
+    }
+
+    function showSection(id) {
+      document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo(0,0);
+    }
+
+    let photoIndex = 0;
+    const photoPages = Array.from(document.querySelectorAll("#photo-pages .scrapbook-page"));
+    function showPhoto(i){ photoPages.forEach((p,idx)=> p.style.display = (idx===i?'flex':'none')); }
+    if (photoPages.length) showPhoto(0);
+    function nextPhoto(){ photoIndex=(photoIndex+1)%photoPages.length; showPhoto(photoIndex); }
+    function prevPhoto(){ photoIndex=(photoIndex-1+photoPages.length)%photoPages.length; showPhoto(photoIndex); }
+
+    let videoIndex = 0;
+    const videoPages = Array.from(document.querySelectorAll("#video-pages .scrapbook-page"));
+    function showVideo(i){ videoPages.forEach((v,idx)=> v.style.display=(idx===i?'flex':'none')); }
+    if (videoPages.length) showVideo(0);
+    function nextVideo(){ videoIndex=(videoIndex+1)%videoPages.length; showVideo(videoIndex); }
+    function prevVideo(){ videoIndex=(videoIndex-1+videoPages.length)%videoPages.length; showVideo(videoIndex); }
+
+    function openLetter(){ document.getElementById("letter-content").style.display="block"; }
+
+    const questions = [
+      { q:"What's your favorite color?", options:["Green","Blue","Pink","Purple"], answer:"Green"},
+      { q:"What animals do you prefer?", options:["Dogs","Cats","Birds","Jaguar"], answer:"Cats"},
+      { q:"What is my first nickname to you when we start our relationship?", options:["Galaxy Destroyer","Boo boo bear","Baby","Shnucuwukoms"], answer:"Galaxy Destroyer"},
+      { q:"Where did we first meet?", options:["Emall","Citymall","Seaside","Online"], answer:"Online"},
+      { q:"Who is my favorite video game character?", options:["Crazy Dave","Arthur Morgan","Dante","Vergil"], answer:"TRICK"}
+    ];
+    let qIndex = 0;
+
+    function beginVerification(){
+      document.getElementById('entry-popup').style.display='none';
+      document.getElementById('quiz-popup').style.display='flex';
+      qIndex=0; renderQuestion();
+    }
+    function renderQuestion(){
+      const q=questions[qIndex];
+      const qE=document.getElementById('quiz-question');
+      const oE=document.getElementById('quiz-options');
+      qE.innerHTML="<h3>"+q.q+"</h3>";
+      oE.innerHTML="";
+      q.options.forEach(opt=>{
+        const b=document.createElement('button');
+        b.className='option-btn';
+        b.textContent=opt;
+        b.onclick=()=>handleAnswer(opt);
+        oE.appendChild(b);
+      });
+    }
+    function handleAnswer(selected){
+      const q=questions[qIndex];
+      if(q.answer==="TRICK"){
+        document.getElementById('quiz-popup').style.display='none';
+        document.getElementById('final-popup').style.display='flex';
+        return;
+      }
+      if(selected===q.answer){
+        qIndex++;
+        if(qIndex>=questions.length){ finishVerification(); }
+        else renderQuestion();
+      } else terminateAccess();
+    }
+    function finishVerification(){
+      document.getElementById('quiz-popup').style.display='none';
+      document.getElementById('final-popup').style.display='none';
+      verified=true; setNavEnabled(true);
+      Object.values(navButtons).forEach(b=>b.classList.add('enabled'));
+      showSection('home');
+    }
+    function denyAccess(){ terminateAccess(); }
+    function terminateAccess(){
+      document.body.innerHTML="<div style='height:100vh;display:flex;align-items:center;justify-content:center;background:black;color:white;flex-direction:column;font-family:Dancing Script,cursive;'><h1 style='color:red;font-size:50px;'>Get the fuck away from here... ❌</h1><p style='font-size:26px;'>This scrapbook is only for Axle. AND YOU'RE NOT HER!</p></div>";
+      setTimeout(()=>{window.location.replace('about:blank');},1800);
+    }
+
+    showSection('home');
+    Object.values(navButtons).forEach(b=>b.classList.remove('enabled'));
+    navButtons.home.classList.add('enabled');
+  </script>
+</body>
+</html>
